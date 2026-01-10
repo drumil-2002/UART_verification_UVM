@@ -1,0 +1,287 @@
++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++       REPORT INFO       ++++++++++
++++++++++++++++++++++++++++++++++++++++++++++
+
+
+SUMMARY
+===============================================
+|     Property     |          Value           |
+===============================================
+| User             | runner                   |
+| Host             | 8f1ccb9f7fe3             |
+| Tool             | Riviera-PRO 2023.04      |
+| Report file      | /home/runner/cov.txt     |
+| Report date      | 2026-01-10 18:43         |
+| Report arguments | -verbose                 |
+| Input file       | /home/runner/fcover.acdb |
+| Input file date  | 2026-01-10 18:43         |
+| Number of tests  | 1                        |
+===============================================
+
+
+TEST DETAILS
+==============================================
+| Property |              Value              |
+==============================================
+| Test     | fcover.acdb:fcover              |
+| Status   | Ok                              |
+| Args     | asim +access+r                  |
+| Simtime  | 49073575000 ps                  |
+| Cputime  | 44.426 s                        |
+| Seed     | 1                               |
+| Date     | 2026-01-10 18:42                |
+| User     | runner                          |
+| Host     | 8f1ccb9f7fe3                    |
+| Host os  | Linux64                         |
+| Tool     | Riviera-PRO 2023.04 (simulator) |
+==============================================
+
+
++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++     DESIGN HIERARCHY    ++++++++++
++++++++++++++++++++++++++++++++++++++++++++++
+
+
+CUMULATIVE SUMMARY
+=============================================
+|    Coverage Type    | Weight | Hits/Total |
+=============================================
+| Covergroup Coverage |      1 |    90.509% |
+|---------------------|--------|------------|
+| Types               |        |      0 / 1 |
+=============================================
+CUMULATIVE INSTANCE-BASED COVERAGE: 90.509%
+COVERED INSTANCES: 0 / 1
+FILES: 1
+
+
+CLASS - /monitor : work.monitor
+
+
+    SUMMARY
+    =============================================
+    |    Coverage Type    | Weight | Hits/Total |
+    =============================================
+    | Covergroup Coverage |      1 |    90.509% |
+    |---------------------|--------|------------|
+    | Types               |        |      0 / 1 |
+    =============================================
+    WEIGHTED AVERAGE LOCAL: 90.509%
+
+
+    COVERGROUP COVERAGE
+    ===========================================================================
+    |              Covergroup               |   Hits   |  Goal /  |  Status   |
+    |                                       |          | At Least |           |
+    ===========================================================================
+    | TYPE /monitor/uart_cg                 |  90.509% | 100.000% | Uncovered |
+    ===========================================================================
+    | INSTANCE <UNNAMED1>                   |  90.509% | 100.000% | Uncovered |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_baud        | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin b4800                             |       11 |        1 | Covered   |
+    | bin b9600                             |        5 |        1 | Covered   |
+    | bin b14400                            |        7 |        1 | Covered   |
+    | bin b19200                            |       12 |        1 | Covered   |
+    | bin b38400                            |        9 |        1 | Covered   |
+    | bin b57600                            |        6 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_length      | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin l5                                |       10 |        1 | Covered   |
+    | bin l6                                |       10 |        1 | Covered   |
+    | bin l7                                |       10 |        1 | Covered   |
+    | bin l8                                |       20 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_parity_en   | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin off                               |       20 |        1 | Covered   |
+    | bin on                                |       30 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_parity_type | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin even                              |       23 |        1 | Covered   |
+    | bin odd                               |       27 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_stop        | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin one                               |       45 |        1 | Covered   |
+    | bin two                               |        5 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_tx_done     | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin done                              |       50 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_rx_done     | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin done                              |       50 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | CROSS <UNNAMED1>::x_cfg               |  62.500% | 100.000% | Uncovered |
+    |---------------------------------------|----------|----------|-----------|
+    | bin <l5,on,even,one>                  |        2 |        1 | Covered   |
+    | bin <l5,on,odd,one>                   |        3 |        1 | Covered   |
+    | bin <l6,on,even,one>                  |        2 |        1 | Covered   |
+    | bin <l6,on,odd,one>                   |        3 |        1 | Covered   |
+    | bin <l7,on,even,one>                  |        2 |        1 | Covered   |
+    | bin <l7,on,odd,one>                   |        3 |        1 | Covered   |
+    | bin <l8,on,even,one>                  |        4 |        1 | Covered   |
+    | bin <l8,on,even,two>                  |        3 |        1 | Covered   |
+    | bin <l8,on,odd,one>                   |        6 |        1 | Covered   |
+    | bin <l8,on,odd,two>                   |        2 |        1 | Covered   |
+    | ignore bin no_parity_type             |       20 |    -     | Occurred  |
+    |---------------------------------------|----------|----------|-----------|
+    | CROSS <UNNAMED1>::x_baud_cfg          |  52.083% | 100.000% | Uncovered |
+    |---------------------------------------|----------|----------|-----------|
+    | bin <b4800,l5,one>                    |        2 |        1 | Covered   |
+    | bin <b4800,l6,one>                    |        3 |        1 | Covered   |
+    | bin <b4800,l7,one>                    |        2 |        1 | Covered   |
+    | bin <b4800,l8,one>                    |        4 |        1 | Covered   |
+    | bin <b9600,l6,one>                    |        1 |        1 | Covered   |
+    | bin <b9600,l7,one>                    |        1 |        1 | Covered   |
+    | bin <b9600,l8,one>                    |        2 |        1 | Covered   |
+    | bin <b9600,l8,two>                    |        1 |        1 | Covered   |
+    | bin <b14400,l6,one>                   |        1 |        1 | Covered   |
+    | bin <b14400,l7,one>                   |        2 |        1 | Covered   |
+    | bin <b14400,l8,one>                   |        2 |        1 | Covered   |
+    | bin <b14400,l8,two>                   |        2 |        1 | Covered   |
+    | bin <b19200,l5,one>                   |        2 |        1 | Covered   |
+    | bin <b19200,l6,one>                   |        4 |        1 | Covered   |
+    | bin <b19200,l7,one>                   |        3 |        1 | Covered   |
+    | bin <b19200,l8,one>                   |        2 |        1 | Covered   |
+    | bin <b19200,l8,two>                   |        1 |        1 | Covered   |
+    | bin <b38400,l5,one>                   |        3 |        1 | Covered   |
+    | bin <b38400,l6,one>                   |        1 |        1 | Covered   |
+    | bin <b38400,l7,one>                   |        1 |        1 | Covered   |
+    | bin <b38400,l8,one>                   |        3 |        1 | Covered   |
+    | bin <b38400,l8,two>                   |        1 |        1 | Covered   |
+    | bin <b57600,l5,one>                   |        3 |        1 | Covered   |
+    | bin <b57600,l7,one>                   |        1 |        1 | Covered   |
+    | bin <b57600,l8,one>                   |        2 |        1 | Covered   |
+    ===========================================================================
+
+
++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++       DESIGN UNITS      ++++++++++
++++++++++++++++++++++++++++++++++++++++++++++
+
+
+CUMULATIVE SUMMARY
+=============================================
+|    Coverage Type    | Weight | Hits/Total |
+=============================================
+| Covergroup Coverage |      1 |    90.509% |
+|---------------------|--------|------------|
+| Types               |        |      0 / 1 |
+=============================================
+CUMULATIVE DESIGN-BASED COVERAGE: 90.509%
+COVERED DESIGN UNITS: 0 / 1
+FILES: 1
+
+
+CLASS - work.monitor
+
+
+    SUMMARY
+    =============================================
+    |    Coverage Type    | Weight | Hits/Total |
+    =============================================
+    | Covergroup Coverage |      1 |    90.509% |
+    |---------------------|--------|------------|
+    | Types               |        |      0 / 1 |
+    =============================================
+    WEIGHTED AVERAGE: 90.509%
+
+
+    COVERGROUP COVERAGE
+    ===========================================================================
+    |              Covergroup               |   Hits   |  Goal /  |  Status   |
+    |                                       |          | At Least |           |
+    ===========================================================================
+    | TYPE /monitor/uart_cg                 |  90.509% | 100.000% | Uncovered |
+    ===========================================================================
+    | INSTANCE <UNNAMED1>                   |  90.509% | 100.000% | Uncovered |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_baud        | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin b4800                             |       11 |        1 | Covered   |
+    | bin b9600                             |        5 |        1 | Covered   |
+    | bin b14400                            |        7 |        1 | Covered   |
+    | bin b19200                            |       12 |        1 | Covered   |
+    | bin b38400                            |        9 |        1 | Covered   |
+    | bin b57600                            |        6 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_length      | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin l5                                |       10 |        1 | Covered   |
+    | bin l6                                |       10 |        1 | Covered   |
+    | bin l7                                |       10 |        1 | Covered   |
+    | bin l8                                |       20 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_parity_en   | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin off                               |       20 |        1 | Covered   |
+    | bin on                                |       30 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_parity_type | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin even                              |       23 |        1 | Covered   |
+    | bin odd                               |       27 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_stop        | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin one                               |       45 |        1 | Covered   |
+    | bin two                               |        5 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_tx_done     | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin done                              |       50 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | COVERPOINT <UNNAMED1>::cp_rx_done     | 100.000% | 100.000% | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | bin done                              |       50 |        1 | Covered   |
+    |---------------------------------------|----------|----------|-----------|
+    | CROSS <UNNAMED1>::x_cfg               |  62.500% | 100.000% | Uncovered |
+    |---------------------------------------|----------|----------|-----------|
+    | bin <l5,on,even,one>                  |        2 |        1 | Covered   |
+    | bin <l5,on,odd,one>                   |        3 |        1 | Covered   |
+    | bin <l6,on,even,one>                  |        2 |        1 | Covered   |
+    | bin <l6,on,odd,one>                   |        3 |        1 | Covered   |
+    | bin <l7,on,even,one>                  |        2 |        1 | Covered   |
+    | bin <l7,on,odd,one>                   |        3 |        1 | Covered   |
+    | bin <l8,on,even,one>                  |        4 |        1 | Covered   |
+    | bin <l8,on,even,two>                  |        3 |        1 | Covered   |
+    | bin <l8,on,odd,one>                   |        6 |        1 | Covered   |
+    | bin <l8,on,odd,two>                   |        2 |        1 | Covered   |
+    | ignore bin no_parity_type             |       20 |    -     | Occurred  |
+    |---------------------------------------|----------|----------|-----------|
+    | CROSS <UNNAMED1>::x_baud_cfg          |  52.083% | 100.000% | Uncovered |
+    |---------------------------------------|----------|----------|-----------|
+    | bin <b4800,l5,one>                    |        2 |        1 | Covered   |
+    | bin <b4800,l6,one>                    |        3 |        1 | Covered   |
+    | bin <b4800,l7,one>                    |        2 |        1 | Covered   |
+    | bin <b4800,l8,one>                    |        4 |        1 | Covered   |
+    | bin <b9600,l6,one>                    |        1 |        1 | Covered   |
+    | bin <b9600,l7,one>                    |        1 |        1 | Covered   |
+    | bin <b9600,l8,one>                    |        2 |        1 | Covered   |
+    | bin <b9600,l8,two>                    |        1 |        1 | Covered   |
+    | bin <b14400,l6,one>                   |        1 |        1 | Covered   |
+    | bin <b14400,l7,one>                   |        2 |        1 | Covered   |
+    | bin <b14400,l8,one>                   |        2 |        1 | Covered   |
+    | bin <b14400,l8,two>                   |        2 |        1 | Covered   |
+    | bin <b19200,l5,one>                   |        2 |        1 | Covered   |
+    | bin <b19200,l6,one>                   |        4 |        1 | Covered   |
+    | bin <b19200,l7,one>                   |        3 |        1 | Covered   |
+    | bin <b19200,l8,one>                   |        2 |        1 | Covered   |
+    | bin <b19200,l8,two>                   |        1 |        1 | Covered   |
+    | bin <b38400,l5,one>                   |        3 |        1 | Covered   |
+    | bin <b38400,l6,one>                   |        1 |        1 | Covered   |
+    | bin <b38400,l7,one>                   |        1 |        1 | Covered   |
+    | bin <b38400,l8,one>                   |        3 |        1 | Covered   |
+    | bin <b38400,l8,two>                   |        1 |        1 | Covered   |
+    | bin <b57600,l5,one>                   |        3 |        1 | Covered   |
+    | bin <b57600,l7,one>                   |        1 |        1 | Covered   |
+    | bin <b57600,l8,one>                   |        2 |        1 | Covered   |
+    ===========================================================================
+
+

@@ -3,7 +3,7 @@
 ## 📌 Overview
 This project implements and verifies a **configurable UART (TX/RX)** using **SystemVerilog RTL** and a **full UVM-based verification environment**.  
 The UART supports multiple baud rates, variable data lengths, optional parity, and one or two stop bits.  
-The UVM testbench validates correct data transmission and reception across all supported configurations.
+The UVM testbench validates correct data transmission and reception across all supported configurations and also reports functional coverage
 
 ---
 
@@ -36,7 +36,7 @@ tb/ → UVM testbench
   - One-stop and two-stop configurations
 - **Scoreboard** compares transmitted data (`tx_data`) with received data (`rx_out`)
 - Reset, error conditions, and protocol correctness verified
-
+- Total functional coverage = 90.509%
 ---
 
 ## ⚙️ UART Features Verified
