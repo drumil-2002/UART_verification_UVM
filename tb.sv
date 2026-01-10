@@ -138,7 +138,7 @@ class rand_baud_length_5 extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -168,7 +168,7 @@ class rand_baud_length_6 extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -198,7 +198,7 @@ class rand_baud_length_7 extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -228,7 +228,7 @@ class rand_baud_length_8 extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -257,7 +257,7 @@ class rand_baud_length_5_no_parity extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -287,7 +287,7 @@ class rand_baud_length_6_no_parity extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -317,7 +317,7 @@ class rand_baud_length_7_no_parity extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -347,7 +347,7 @@ class rand_baud_length_8_no_parity extends uvm_sequence #(transaction);
     endfunction
     
     virtual task body();
-        repeat(5)
+      repeat(5)
             begin
                 tr = transaction :: type_id :: create("tr");
                 start_item(tr);
@@ -363,6 +363,30 @@ class rand_baud_length_8_no_parity extends uvm_sequence #(transaction);
                 finish_item(tr);
             end
     endtask
+endclass
+
+//inject error
+class parity_error_seq extends uvm_sequence #(transaction);
+  `uvm_object_utils(parity_error_seq)
+  
+    function new(input string path = "parity_error_seq");
+        super.new(path);
+    endfunction
+
+  transaction tr;
+
+  task body();
+    tr = transaction::type_id::create("tr");
+    start_item(tr);
+      assert(tr.randomize());
+      tr.parity_en   = 1;
+      tr.parity_type = 1;      // expect odd
+      tr.tx_data[0]  = ~tr.tx_data[0]; // force mismatch
+      tr.stop2       = 0;
+      tr.tx_start    = 1;
+      tr.rx_start    = 1;
+    finish_item(tr);
+  endtask
 endclass
 
 
@@ -440,8 +464,78 @@ class monitor extends uvm_monitor;
     virtual uart_if vif;
     uvm_analysis_port#(transaction) send;
     
-    function new(input string path = "monitor", uvm_component parent = null);
+    covergroup uart_cg;
+
+    option.per_instance = 1;
+
+    // Configuration coverage
+
+    cp_baud : coverpoint tr.baud {
+      bins b4800  = {4800};
+      bins b9600  = {9600};
+      bins b14400 = {14400};
+      bins b19200 = {19200};
+      bins b38400 = {38400};
+      bins b57600 = {57600};
+    }
+
+    cp_length : coverpoint tr.length {
+      bins l5 = {5};
+      bins l6 = {6};
+      bins l7 = {7};
+      bins l8 = {8};
+    }
+
+    cp_parity_en : coverpoint tr.parity_en {
+      bins off = {0};
+      bins on  = {1};
+    }
+
+    cp_parity_type : coverpoint tr.parity_type {
+      bins even = {0};
+      bins odd  = {1};
+    }
+
+    cp_stop : coverpoint tr.stop2 {
+      bins one = {0};
+      bins two = {1};
+    }
+
+    // Result coverage
+
+    cp_tx_done : coverpoint tr.tx_done {
+      bins done = {1};
+    }
+
+    cp_rx_done : coverpoint tr.rx_done {
+      bins done = {1};
+    }
+
+    // Cross coverage
+
+    // All valid UART configurations
+    x_cfg :
+      cross cp_length, cp_parity_en, cp_parity_type, cp_stop {
+        ignore_bins no_parity_type =
+          binsof(cp_parity_en.off) && binsof(cp_parity_type);
+      }
+
+    // Baud vs frame format
+    x_baud_cfg :
+      cross cp_baud, cp_length, cp_stop;
+
+
+  endgroup
+  	
+  
+  
+  
+  
+
+  
+  function new(input string path = "monitor", uvm_component parent = null);
         super.new(path, parent);
+    	uart_cg = new();
     endfunction
     
     virtual function void build_phase(uvm_phase phase);
@@ -475,10 +569,17 @@ class monitor extends uvm_monitor;
                         tr.parity_type = vif.parity_type;
                         tr.parity_en = vif.parity_en;
                         tr.stop2 = vif.stop2;  
-                    @(negedge vif.rx_done);
+                  @(posedge vif.rx_done);
+                  		if (tr.parity_en)
+  							tr.rx_err = 1'b1;
                         tr.rx_out = vif.rx_out;
+                        tr.rx_err = vif.rx_err;
+                        tr.tx_done = 1'b1;
+                        tr.rx_done = vif.rx_done;          		
                         
                     `uvm_info("MON", $sformatf("baud:%0d | length=%0d | parity=%0d | parity_en=%0d | tx_data=%0d | rx_out=%0d", tr.baud, tr.length, tr.parity_type, tr.parity_en, tr.tx_data, tr.rx_out), UVM_NONE)
+                  
+                     uart_cg.sample();
                      send.write(tr);                  
                 end
         end
@@ -599,6 +700,8 @@ class test extends uvm_test;
      rand_baud_length_6_no_parity rbl6np;
      rand_baud_length_7_no_parity rbl7np;
      rand_baud_length_8_no_parity rbl8np;
+  
+  	 parity_error_seq pes;
      
      virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
@@ -615,12 +718,36 @@ class test extends uvm_test;
         rbl6np = rand_baud_length_6_no_parity :: type_id :: create("rbl6np");
         rbl7np = rand_baud_length_7_no_parity :: type_id :: create("rbl7np");
         rbl8np = rand_baud_length_8_no_parity :: type_id :: create("rbl8np");
+       
+       	pes = parity_error_seq::type_id::create("pes");
      endfunction
      
      virtual task run_phase(uvm_phase phase);
         phase.raise_objection(this);
+       
         rb.start(e.a.seqr);
-        #20;
+
+        rb2.start(e.a.seqr);
+       	
+       
+        rbl5.start(e.a.seqr);
+
+        rbl6.start(e.a.seqr);
+
+        rbl7.start(e.a.seqr);
+
+       	rbl8.start(e.a.seqr);
+
+       
+       	rbl5np.start(e.a.seqr);
+
+      	rbl6np.start(e.a.seqr);
+
+      	rbl7np.start(e.a.seqr);
+
+        rbl8np.start(e.a.seqr);
+
+ 
         phase.drop_objection(this);
      endtask
 endclass
@@ -637,7 +764,7 @@ module tb;
     vif.clk <= 0;
   end
 
-  always #10 vif.clk <= ~vif.clk;
+  always #5 vif.clk <= ~vif.clk;
 
   initial begin
     uvm_config_db#(virtual uart_if)::set(null, "*", "vif", vif);
@@ -645,4 +772,3 @@ module tb;
    end
  
 endmodule
-
